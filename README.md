@@ -4,7 +4,7 @@ Trang portfolio cá nhân (product designer & front-end developer) — một fil
 
 ## Xem thử
 
-Mở trực tiếp `portfolio.html` bằng trình duyệt, không cần cài đặt gì.
+Mở trực tiếp `index.html` bằng trình duyệt, không cần cài đặt gì.
 
 ## Công nghệ
 
@@ -15,6 +15,6 @@ Mở trực tiếp `portfolio.html` bằng trình duyệt, không cần cài đ�
 
 ## Tùy chỉnh
 
-- **Thông tin cá nhân:** sửa tên, email, các link mạng xã hội trong `portfolio.html`.
+- **Thông tin cá nhân:** sửa tên, email, các link mạng xã hội trong `index.html`.
 - **Dự án:** chỉnh khối `<section id="work">`.
 - **Màu sắc / font:** đổi trong `tailwind.config` ở đầu file.
