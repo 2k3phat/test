@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Minh Anh — Product Designer & Front-end Developer</title>
+<meta name="description" content="Portfolio của Minh Anh — product designer & front-end developer tại Hà Nội. Thiết kế giao diện gọn gàng, có chủ đích." />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          paper:  '#FAF6F3',
+          ink:    '#1B1A22',
+          muted:  '#6B6570',
+          line:   '#E4DBD4',
+          cobalt: '#3355FF',
+          coral:  '#F0562D',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'Georgia', 'serif'],
+          sans:    ['Inter', 'system-ui', 'sans-serif'],
+          mono:    ['"Space Mono"', 'ui-monospace', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #FAF6F3; }
+
+  /* Nhãn mono kiểu kỹ thuật */
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+  }
+
+  /* Lớp grain tạo chất giấy — "aesthetic risk" có kiểm soát */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Gạch chân accent chạy từ trái khi hover */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover { background-size: 100% 1.5px; }
+
+  /* Reveal khi cuộn */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Thanh accent trong thẻ dự án lớn dần khi hover */
+  .work-row .accent-bar { transition: width 0.35s cubic-bezier(0.2,0.7,0.2,1); }
+  .work-row:hover .accent-bar { width: 3rem; }
+  .work-row .arrow { transition: transform 0.35s ease; }
+  .work-row:hover .arrow { transform: translate(4px,-4px); }
+
+  /* Marquee công cụ */
+  .marquee { overflow: hidden; }
+  .marquee__track { display: inline-flex; gap: 2.5rem; white-space: nowrap; animation: scroll 26s linear infinite; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  :focus-visible { outline: 2.5px solid #3355FF; outline-offset: 3px; border-radius: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .marquee__track { animation: none; }
+  }
+</style>
+</head>
+
+<body class="grain font-sans text-ink antialiased selection:bg-cobalt selection:text-white">
+
+<!-- ===== NAV ===== -->
+<header class="fixed top-0 inset-x-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8" aria-label="Điều hướng chính">
+    <a href="#top" class="font-display text-xl font-700 tracking-tight">MA<span class="text-coral">.</span></a>
+
+    <div class="hidden items-center gap-8 md:flex">
+      <a href="#work"    class="link-underline text-sm text-ink/80 hover:text-ink">Dự án</a>
+      <a href="#about"   class="link-underline text-sm text-ink/80 hover:text-ink">Giới thiệu</a>
+      <a href="#contact" class="link-underline text-sm text-ink/80 hover:text-ink">Liên hệ</a>
+      <a href="mailto:hello@minhanh.design"
+         class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition hover:bg-cobalt">
+        hello@minhanh.design
+      </a>
+    </div>
+
+    <button id="menuBtn" class="md:hidden -mr-1 p-2" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+
+  <div id="mobileMenu" class="hidden border-t border-line bg-paper px-5 py-4 md:hidden">
+    <a href="#work"    class="block py-2.5 text-ink/80">Dự án</a>
+    <a href="#about"   class="block py-2.5 text-ink/80">Giới thiệu</a>
+    <a href="#contact" class="block py-2.5 text-ink/80">Liên hệ</a>
+    <a href="mailto:hello@minhanh.design" class="mt-2 block py-2.5 font-medium text-cobalt">hello@minhanh.design →</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="mx-auto max-w-6xl px-5 pb-16 pt-32 sm:px-8 sm:pt-40">
+    <p class="eyebrow reveal text-muted">Product Designer &amp; Front-end Dev — Hà Nội, VN</p>
+
+    <h1 class="reveal mt-6 font-display text-5xl font-600 leading-[0.95] tracking-tight sm:text-7xl lg:text-[5.5rem]">
+      Tôi thiết kế những<br class="hidden sm:block" />
+      giao diện <span class="italic font-500 text-cobalt">gọn gàng</span> mà
+      <span class="italic font-500 text-coral">không nhạt</span>.
+    </h1>
+
+    <p class="reveal mt-8 max-w-xl text-lg leading-relaxed text-muted">
+      Minh Anh — 6 năm biến những sản phẩm phức tạp thành trải nghiệm ai cũng dùng được.
+      Từ ý tưởng, wireframe, đến từng dòng CSS cuối cùng.
+    </p>
+
+    <div class="reveal mt-10 flex flex-wrap items-center gap-4">
+      <a href="#work" class="rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition hover:-translate-y-0.5 hover:bg-cobalt">
+        Xem dự án
+      </a>
+      <a href="#contact" class="link-underline py-3 text-sm font-medium text-ink">Bắt đầu hợp tác</a>
+
+      <span class="ml-auto hidden items-center gap-2 sm:flex">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-coral opacity-70"></span>
+          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-coral"></span>
+        </span>
+        <span class="eyebrow text-muted">Đang nhận dự án Q3</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE CÔNG CỤ ===== -->
+  <div class="marquee reveal border-y border-line py-4">
+    <div class="marquee__track eyebrow text-muted" aria-hidden="true">
+      <span>Figma</span><span class="text-coral">✦</span><span>React</span><span class="text-coral">✦</span><span>TypeScript</span><span class="text-coral">✦</span><span>Tailwind</span><span class="text-coral">✦</span><span>Design Systems</span><span class="text-coral">✦</span><span>Prototyping</span><span class="text-coral">✦</span><span>Framer Motion</span><span class="text-coral">✦</span>
+      <span>Figma</span><span class="text-coral">✦</span><span>React</span><span class="text-coral">✦</span><span>TypeScript</span><span class="text-coral">✦</span><span>Tailwind</span><span class="text-coral">✦</span><span>Design Systems</span><span class="text-coral">✦</span><span>Prototyping</span><span class="text-coral">✦</span><span>Framer Motion</span><span class="text-coral">✦</span>
+    </div>
+  </div>
+
+  <!-- ===== SELECTED WORK ===== -->
+  <section id="work" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+    <div class="reveal mb-10 flex items-baseline justify-between">
+      <h2 class="font-display text-3xl font-600 sm:text-4xl">Dự án chọn lọc</h2>
+      <span class="eyebrow text-muted">2022 — 2025</span>
+    </div>
+
+    <ul class="border-t border-line">
+      <!-- Row -->
+      <li>
+        <a href="#" class="work-row group grid grid-cols-[auto,1fr,auto] items-center gap-5 border-b border-line py-7 sm:gap-8">
+          <span class="accent-bar h-[3px] w-6 bg-cobalt"></span>
+          <div>
+            <h3 class="font-display text-2xl font-600 sm:text-3xl">Ledger — Ứng dụng tài chính</h3>
+            <p class="mt-1 text-sm text-muted">Thiết kế sản phẩm · Hệ thống component · <span class="text-cobalt">Fintech</span></p>
+          </div>
+          <span class="flex items-center gap-4 text-muted">
+            <span class="hidden font-mono text-sm sm:inline">’24</span>
+            <svg class="arrow" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16L16 6M16 6H8M16 6v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="work-row group grid grid-cols-[auto,1fr,auto] items-center gap-5 border-b border-line py-7 sm:gap-8">
+          <span class="accent-bar h-[3px] w-6 bg-coral"></span>
+          <div>
+            <h3 class="font-display text-2xl font-600 sm:text-3xl">Bloom — Nền tảng đặt lịch spa</h3>
+            <p class="mt-1 text-sm text-muted">UX Research · Front-end · <span class="text-coral">Booking</span></p>
+          </div>
+          <span class="flex items-center gap-4 text-muted">
+            <span class="hidden font-mono text-sm sm:inline">’23</span>
+            <svg class="arrow" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16L16 6M16 6H8M16 6v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="#" class="work-row group grid grid-cols-[auto,1fr,auto] items-center gap-5 border-b border-line py-7 sm:gap-8">
+          <span class="accent-bar h-[3px] w-6 bg-cobalt"></span>
+          <div>
+            <h3 class="font-display text-2xl font-600 sm:text-3xl">Atlas — Dashboard phân tích</h3>
+            <p class="mt-1 text-sm text-muted">Data viz · Design system · <span class="text-cobalt">SaaS</span></p>
+          </div>
+          <span class="flex items-center gap-4 text-muted">
+            <span class="hidden font-mono text-sm sm:inline">’22</span>
+            <svg class="arrow" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16L16 6M16 6H8M16 6v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="border-y border-line bg-white/40">
+    <div class="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-28 md:grid-cols-[1.3fr,1fr]">
+      <div class="reveal">
+        <p class="eyebrow text-muted">Giới thiệu</p>
+        <p class="mt-6 font-display text-2xl font-500 leading-snug sm:text-3xl">
+          Tôi tin một giao diện tốt là giao diện <span class="italic text-cobalt">biến mất</span> —
+          để lại đúng thứ người dùng cần, không hơn.
+        </p>
+        <p class="mt-6 max-w-lg leading-relaxed text-muted">
+          Bắt đầu từ nghề graphic design, tôi rẽ sang sản phẩm số vì thích khoảnh khắc một
+          bản thiết kế thật sự chạy được trên tay người dùng. Hiện tôi làm freelance, đồng
+          hành cùng các startup từ giai đoạn 0→1.
+        </p>
+      </div>
+
+      <div class="reveal">
+        <p class="eyebrow text-muted">Thế mạnh</p>
+        <ul class="mt-6 space-y-3 text-ink">
+          <li class="flex justify-between border-b border-line pb-3"><span>Product & UX Design</span><span class="font-mono text-sm text-muted">06 năm</span></li>
+          <li class="flex justify-between border-b border-line pb-3"><span>Front-end (React/TS)</span><span class="font-mono text-sm text-muted">04 năm</span></li>
+          <li class="flex justify-between border-b border-line pb-3"><span>Design Systems</span><span class="font-mono text-sm text-muted">03 năm</span></li>
+          <li class="flex justify-between"><span>Prototyping & Motion</span><span class="font-mono text-sm text-muted">05 năm</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="mx-auto max-w-6xl px-5 py-24 text-center sm:px-8 sm:py-32">
+    <p class="eyebrow reveal text-muted">Liên hệ</p>
+    <h2 class="reveal mx-auto mt-6 max-w-3xl font-display text-4xl font-600 leading-tight sm:text-6xl">
+      Có một ý tưởng? <span class="italic text-coral">Cùng làm</span> cho nó ra hình.
+    </h2>
+    <div class="reveal mt-10">
+      <a href="mailto:hello@minhanh.design"
+         class="inline-block rounded-full bg-cobalt px-8 py-4 text-base font-medium text-white transition hover:-translate-y-0.5 hover:bg-ink">
+        hello@minhanh.design
+      </a>
+    </div>
+    <div class="reveal mt-8 flex justify-center gap-6 text-sm text-muted">
+      <a href="#" class="link-underline hover:text-ink">Dribbble</a>
+      <a href="#" class="link-underline hover:text-ink">LinkedIn</a>
+      <a href="#" class="link-underline hover:text-ink">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-5 py-6 text-sm text-muted sm:flex-row sm:px-8">
+    <span class="font-display text-base font-600 text-ink">Minh Anh<span class="text-coral">.</span></span>
+    <span class="eyebrow">© 2025 — Thiết kế tại Hà Nội</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Mobile menu
+  const btn = document.getElementById('menuBtn');
+  const menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    menu.classList.add('hidden');
+    btn.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+</body>
+</html>
